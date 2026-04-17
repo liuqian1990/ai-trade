@@ -1,0 +1,456 @@
+/* ============================================================
+   Global Styles — Binance Dark Theme
+   Comprehensive Element Plus overrides + utilities
+   ============================================================ */
+
+/* --- Reset & base --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  width: 100%;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+/* --- Custom Scrollbar --- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-card);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-bg-hover);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-hover);
+}
+
+/* --- Animations --- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fadeIn 0.3s ease both; }
+.fade-in-up { animation: fadeInUp 0.35s ease both; }
+
+/* ============================================================
+   Element Plus Component Overrides
+   ============================================================ */
+
+/* --- el-card --- */
+.el-card {
+  --el-card-bg-color: var(--color-bg-card);
+  --el-card-border-color: var(--color-border);
+  border-radius: var(--radius-lg) !important;
+  color: var(--color-text-primary);
+}
+.el-card__header {
+  border-bottom-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+/* --- el-button --- */
+.el-button--primary {
+  --el-button-bg-color: var(--color-primary);
+  --el-button-border-color: var(--color-primary);
+  --el-button-hover-bg-color: var(--color-primary-hover);
+  --el-button-hover-border-color: var(--color-primary-hover);
+  --el-button-text-color: #0b0e11;
+  --el-button-hover-text-color: #0b0e11;
+  color: #0b0e11 !important;
+  font-weight: 600;
+}
+.el-button--primary:hover,
+.el-button--primary:focus {
+  box-shadow: var(--shadow-gold);
+}
+
+.el-button--success {
+  --el-button-bg-color: var(--color-success);
+  --el-button-border-color: var(--color-success);
+  --el-button-hover-bg-color: #03d884;
+  --el-button-hover-border-color: #03d884;
+  color: #0b0e11 !important;
+  font-weight: 600;
+}
+
+.el-button--danger {
+  --el-button-bg-color: var(--color-error);
+  --el-button-border-color: var(--color-error);
+  --el-button-hover-bg-color: #f75d72;
+  --el-button-hover-border-color: #f75d72;
+  color: #fff !important;
+  font-weight: 600;
+}
+
+.el-button--default {
+  --el-button-bg-color: var(--color-bg-elevated);
+  --el-button-border-color: var(--color-border);
+  --el-button-hover-bg-color: var(--color-bg-hover);
+  --el-button-hover-border-color: var(--color-border-hover);
+  --el-button-text-color: var(--color-text-secondary);
+  --el-button-hover-text-color: var(--color-text-primary);
+}
+
+/* --- el-input --- */
+.el-input__wrapper {
+  background-color: var(--color-bg-input) !important;
+  border-color: var(--color-border) !important;
+  box-shadow: none !important;
+}
+.el-input__wrapper:hover {
+  border-color: var(--color-border-hover) !important;
+}
+.el-input__wrapper.is-focus {
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 1px var(--color-primary) !important;
+}
+.el-input__inner {
+  color: var(--color-text-primary) !important;
+}
+.el-input__inner::placeholder {
+  color: var(--color-text-tertiary) !important;
+}
+.el-input-number .el-input__wrapper {
+  background-color: var(--color-bg-input) !important;
+}
+
+/* --- el-select --- */
+.el-select .el-input__wrapper {
+  background-color: var(--color-bg-input) !important;
+}
+.el-select-dropdown {
+  background-color: var(--color-bg-elevated) !important;
+  border-color: var(--color-border) !important;
+}
+.el-select-dropdown__item {
+  color: var(--color-text-secondary) !important;
+}
+.el-select-dropdown__item.is-hovering {
+  background-color: var(--color-bg-hover) !important;
+}
+.el-select-dropdown__item.is-selected {
+  color: var(--color-primary) !important;
+  font-weight: 600;
+}
+
+/* --- el-table --- */
+.el-table {
+  --el-table-bg-color: var(--color-bg-card);
+  --el-table-tr-bg-color: var(--color-bg-card);
+  --el-table-header-bg-color: var(--color-bg-elevated);
+  --el-table-row-hover-bg-color: var(--color-bg-elevated);
+  --el-table-text-color: var(--color-text-primary);
+  --el-table-header-text-color: var(--color-text-tertiary);
+  --el-table-border-color: var(--color-border);
+  --el-table-current-row-bg-color: var(--color-bg-elevated);
+  font-size: 13px;
+}
+.el-table th.el-table__cell {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
+  background: rgba(30, 35, 41, 0.5);
+}
+
+/* --- el-menu (vertical sidebar) --- */
+.el-menu {
+  border-right: none !important;
+  background-color: transparent !important;
+}
+.el-menu-item,
+.el-sub-menu__title {
+  color: var(--color-text-secondary) !important;
+  height: 44px !important;
+  line-height: 44px !important;
+  margin: 2px 8px !important;
+  border-radius: var(--radius-sm) !important;
+  transition: all var(--transition-fast) !important;
+}
+.el-menu-item:hover,
+.el-sub-menu__title:hover {
+  background-color: var(--color-bg-elevated) !important;
+  color: var(--color-text-primary) !important;
+}
+.el-menu-item.is-active {
+  color: var(--color-primary) !important;
+  background-color: var(--color-primary-light) !important;
+  border-left: none !important;
+  border-right: none !important;
+}
+.el-menu-item.is-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--color-primary);
+}
+
+/* --- el-tabs --- */
+.el-tabs__item {
+  color: var(--color-text-tertiary) !important;
+  font-weight: 500;
+}
+.el-tabs__item:hover {
+  color: var(--color-text-primary) !important;
+}
+.el-tabs__item.is-active {
+  color: var(--color-primary) !important;
+}
+.el-tabs__active-bar {
+  background-color: var(--color-primary) !important;
+}
+.el-tabs__nav-wrap::after {
+  background-color: var(--color-border) !important;
+}
+
+/* --- el-tag --- */
+.el-tag--dark.el-tag--success {
+  --el-tag-bg-color: var(--color-success-light);
+  --el-tag-border-color: rgba(2, 192, 118, 0.3);
+  --el-tag-text-color: var(--color-success);
+}
+.el-tag--dark.el-tag--danger {
+  --el-tag-bg-color: var(--color-error-light);
+  --el-tag-border-color: rgba(246, 70, 93, 0.3);
+  --el-tag-text-color: var(--color-error);
+}
+.el-tag--dark.el-tag--warning {
+  --el-tag-bg-color: var(--color-warning-light);
+  --el-tag-border-color: rgba(240, 185, 11, 0.3);
+  --el-tag-text-color: var(--color-warning);
+}
+.el-tag--dark.el-tag--info {
+  --el-tag-bg-color: var(--color-info-light);
+  --el-tag-border-color: rgba(30, 128, 255, 0.3);
+  --el-tag-text-color: var(--color-info);
+}
+
+/* --- el-alert --- */
+.el-alert--info.is-light {
+  background-color: rgba(240, 185, 11, 0.08);
+  border: 1px solid rgba(240, 185, 11, 0.2);
+  color: var(--color-primary);
+}
+.el-alert--info.is-light .el-alert__title {
+  color: var(--color-primary);
+}
+.el-alert--error.is-light {
+  background-color: var(--color-error-light);
+  border-color: rgba(246, 70, 93, 0.2);
+}
+.el-alert--warning.is-light {
+  background-color: var(--color-warning-light);
+  border-color: rgba(240, 185, 11, 0.2);
+}
+
+/* --- el-slider --- */
+.el-slider__runway {
+  background-color: var(--color-bg-hover);
+}
+.el-slider__bar {
+  background-color: var(--color-primary);
+}
+.el-slider__button {
+  border-color: var(--color-primary);
+}
+
+/* --- el-dialog --- */
+.el-dialog {
+  --el-dialog-bg-color: var(--color-bg-card);
+  --el-dialog-title-font-size: 16px;
+  border-radius: var(--radius-lg) !important;
+  border: 1px solid var(--color-border);
+}
+.el-dialog__header {
+  color: var(--color-text-primary);
+}
+.el-dialog__body {
+  color: var(--color-text-secondary);
+}
+
+/* --- el-tooltip --- */
+.el-tooltip__trigger {
+  outline: none;
+}
+.el-popper.is-dark {
+  background: var(--color-bg-elevated) !important;
+  border: 1px solid var(--color-border) !important;
+  color: var(--color-text-primary) !important;
+}
+
+/* --- el-pagination --- */
+.el-pagination {
+  --el-pagination-bg-color: var(--color-bg-elevated);
+  --el-pagination-text-color: var(--color-text-secondary);
+  --el-pagination-button-bg-color: var(--color-bg-elevated);
+  --el-pagination-button-color: var(--color-text-secondary);
+  --el-pagination-hover-color: var(--color-primary);
+}
+.el-pager li {
+  background: var(--color-bg-elevated) !important;
+  color: var(--color-text-secondary) !important;
+}
+.el-pager li.is-active {
+  background: var(--color-primary) !important;
+  color: #0b0e11 !important;
+}
+
+/* --- el-skeleton --- */
+.el-skeleton__item {
+  background: var(--color-bg-elevated);
+}
+
+/* --- el-empty --- */
+.el-empty__description p {
+  color: var(--color-text-tertiary);
+}
+
+/* ============================================================
+   Utility Classes
+   ============================================================ */
+
+/* Stat card base */
+.metric-card {
+  background: linear-gradient(155deg, #1e2329 0%, #1a1d24 100%);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  transition: all var(--transition-normal);
+}
+.metric-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card-hover);
+}
+.metric-card .label {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.metric-card .value {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--color-text-primary);
+  margin: 8px 0 4px;
+  font-variant-numeric: tabular-nums;
+}
+.metric-card .change {
+  font-size: 13px;
+  font-weight: 600;
+}
+.metric-card .change.positive {
+  color: var(--color-success);
+}
+.metric-card .change.negative {
+  color: var(--color-error);
+}
+.metric-card.gold {
+  border-left: 3px solid var(--color-primary);
+}
+.metric-card.green {
+  border-left: 3px solid var(--color-success);
+}
+.metric-card.red {
+  border-left: 3px solid var(--color-error);
+}
+.metric-card.blue {
+  border-left: 3px solid var(--color-info);
+}
+
+/* Section card */
+.section-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+/* Section heading with gold left border */
+.section-heading {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  padding-left: 10px;
+  border-left: 3px solid var(--color-primary);
+  margin: 0 0 16px 0;
+}
+
+/* Table dark overrides */
+.dark-table {
+  width: 100%;
+}
+.dark-table .el-table__header th {
+  background: var(--color-bg-elevated) !important;
+  color: var(--color-text-tertiary) !important;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+.dark-table .el-table__body tr:hover > td {
+  background: var(--color-bg-elevated) !important;
+}
+
+/* ============================================================
+   Responsive / Adaptive Design
+   Note: Layout-level responsive rules (sidebar, topbar) live in
+   App.vue <style scoped> so they match Vue's scoped selectors.
+   View-level responsive grid uses Element Plus :xs/:sm/:md/:lg props.
+   ============================================================ */
+
+/* Tablet: <= 1200px */
+@media (max-width: 1200px) {
+  .metric-card .value {
+    font-size: 22px;
+  }
+  .metric-card {
+    padding: 14px;
+  }
+}
+
+/* Mobile: <= 768px */
+@media (max-width: 768px) {
+  .metric-card .value {
+    font-size: 18px;
+  }
+  .metric-card {
+    padding: 10px;
+    margin-bottom: 8px;
+  }
+}

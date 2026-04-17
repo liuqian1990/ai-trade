@@ -1,0 +1,102 @@
+/* ============================================================
+   Binance-Style Dark Theme — CSS Variables
+   ============================================================ */
+
+:root {
+  /* Primary accent — Binance gold */
+  --color-primary: #f0b90b;
+  --color-primary-hover: #f8d12f;
+  --color-primary-light: rgba(240, 185, 11, 0.12);
+  --color-primary-rgb: 240, 185, 11;
+
+  /* Semantic colors */
+  --color-success: #02c076;
+  --color-success-light: rgba(2, 192, 118, 0.12);
+  --color-success-rgb: 2, 192, 118;
+  --color-error: #f6465d;
+  --color-error-light: rgba(246, 70, 93, 0.12);
+  --color-error-rgb: 246, 70, 93;
+  --color-warning: #f0b90b;
+  --color-warning-light: rgba(240, 185, 11, 0.12);
+  --color-info: #1e80ff;
+  --color-info-light: rgba(30, 128, 255, 0.12);
+
+  /* Text */
+  --color-text-primary: #eaecef;
+  --color-text-secondary: #c3cad3;
+  --color-text-tertiary: #9aa4b2;
+  --color-text-disabled: #5e6673;
+
+  /* Backgrounds */
+  --color-bg-page: #0b0e11;
+  --color-bg-card: #181a20;
+  --color-bg-elevated: #1e2329;
+  --color-bg-hover: #2b3139;
+  --color-bg-input: #2b3139;
+
+  /* Borders */
+  --color-border: #2b3139;
+  --color-border-hover: #363c46;
+
+  /* Shadows */
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-card-hover: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-gold: 0 0 12px rgba(240, 185, 11, 0.25);
+
+  /* Layout */
+  --sidebar-width: 220px;
+  --sidebar-collapsed-width: 64px;
+  --topbar-height: 56px;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+
+  /* Transition */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+
+  /* --- Legacy aliases for backward compat with charts / views --- */
+  --bg-primary: #0b0e11;
+  --bg-secondary: #181a20;
+  --bg-tertiary: #1e2329;
+  --text-primary: #eaecef;
+  --text-secondary: #9aa4b2;
+  --accent-green: #02c076;
+  --accent-red: #f6465d;
+  --accent-blue: #1e80ff;
+  --accent-yellow: #f0b90b;
+  --accent-purple: #9b59b6;
+  --border-color: #2b3139;
+}
+
+/* Element Plus dark-mode variable overrides */
+html.dark {
+  --el-bg-color: var(--color-bg-card);
+  --el-bg-color-overlay: var(--color-bg-elevated);
+  --el-bg-color-page: var(--color-bg-page);
+  --el-text-color-primary: var(--color-text-primary);
+  --el-text-color-regular: var(--color-text-secondary);
+  --el-text-color-secondary: var(--color-text-tertiary);
+  --el-text-color-disabled: var(--color-text-disabled);
+  --el-border-color: var(--color-border);
+  --el-border-color-light: var(--color-border);
+  --el-border-color-lighter: #1e2329;
+  --el-border-color-hover: var(--color-border-hover);
+  --el-fill-color-blank: var(--color-bg-card);
+  --el-fill-color: var(--color-bg-elevated);
+  --el-fill-color-light: var(--color-bg-elevated);
+  --el-fill-color-lighter: var(--color-bg-card);
+  --el-mask-color: rgba(0, 0, 0, 0.6);
+  --el-color-primary: var(--color-primary);
+  --el-color-primary-light-3: #f8d12f;
+  --el-color-primary-light-5: rgba(240, 185, 11, 0.5);
+  --el-color-primary-light-7: rgba(240, 185, 11, 0.3);
+  --el-color-primary-light-9: var(--color-primary-light);
+  --el-color-primary-dark-2: #c89909;
+  --el-color-success: var(--color-success);
+  --el-color-danger: var(--color-error);
+  --el-color-warning: var(--color-warning);
+  --el-color-info: var(--color-info);
+}

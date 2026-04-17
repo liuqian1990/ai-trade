@@ -1,0 +1,84 @@
+# 缠论引擎参数
+chan_engine:
+  stroke:
+    strict: true            # 严格笔模式
+    min_klines: 5           # 新笔模式: 顶底间隔至少5根原始K线
+    allow_sub_peak: false   # 不允许次高点/次低点成笔
+  pivot:
+    min_strokes: 3          # 中枢最少由3笔构成
+  divergence:
+    area_ratio_threshold: 0.9  # MACD面积比 < 0.9 判定为背驰
+
+# 趋势判断参数
+trend:
+  energy_threshold: 6.0     # 能量评分 < 6 不交易
+  ema_fast: 20
+  ema_slow: 60
+
+# 交易执行参数
+trading:
+  risk_per_trade: 0.01      # 每笔风险 1%
+  max_position_pct: 0.10    # 单笔最大 10%
+  max_total_exposure: 0.30  # 总暴露最大 30%
+  maker_fee: 0.0002         # 0.02% maker
+  taker_fee: 0.0004         # 0.04% taker
+  # 动态滑点模型 (替代固定滑点)
+  slippage:
+    base_bps: 2.0              # 基础滑点
+    volatility_multiplier: 1.5 # ATR%放大系数
+    size_impact_coeff: 0.1     # 订单规模冲击
+  # 永续合约 Funding Rate
+  funding_rate:
+    default_rate: 0.0001       # 默认 0.01%/8h
+    include_in_backtest: true  # 回测必须包含funding
+  # 执行延迟
+  execution_delay:
+    compute_ms: 100            # 缠论计算
+    ai_ms: 1000                # AI评分
+    network_ms: 100            # 网络传输
+
+# 信号过滤
+signal:
+  min_interval_bars: 6      # 最少间隔6根K线
+  max_same_dir_per_day: 3   # 每天同方向最多3次
+
+# 交易频率控制 (少做=多赚)
+frequency:
+  max_daily: 3              # 每天最多3笔
+  max_weekly: 10            # 每周最多10笔
+  max_monthly: 30           # 每月最多30笔
+  loss_slowdown_factor: 0.5 # 连亏后降频50%
+  quality_gate_min_score: 2 # 信号稀缺化: 至少满足2/3质量条件才交易
+
+# AI否决 (veto-first模式)
+ai:
+  mode: veto                # veto(否决) / score(评分) / both
+  veto_anomaly_threshold: 0.8  # 异常分>0.8否决
+  veto_low_score_threshold: 0.3 # AI评分<0.3否决
+  fallback_on_error: allow  # AI不可用时: allow(允许交易) / block(禁止交易)
+
+# 风控
+risk:
+  max_drawdown_pct: 0.15    # 回撤 > 15% 熔断
+  max_consecutive_losses: 5  # 连亏5次减仓
+  atr_stop_multiplier: 1.5  # ATR止损倍数
+  correlation_max_same_dir: 0.50  # 同方向暴露上限
+
+# 流动性过滤
+liquidity:
+  min_volume_24h: 1000000   # 24h最低成交额(USDT)
+  min_orderbook_depth: 500000  # 订单簿深度(USDT)
+  max_spread_bps: 5.0       # 最大买卖价差(bps)
+
+# 回测验证 (防自嗨)
+backtest:
+  use_incremental_mode: true    # 回测强制使用增量模式(防未来函数)
+  strict_realtime_mode: true    # 只用已确认结构，禁止"上帝视角"
+  verify_lookahead: true        # 每次回测后验证无未来函数
+  run_bias_simulation: true     # 跑偏差模拟器
+  run_monte_carlo: true         # 跑Monte Carlo
+  run_reality_check: true       # 跑信号真实性验证(随机对照组)
+  # 强制门槛 (通不过就不上线)
+  reality_check_p_value: 0.05   # 信号 vs 随机 p-value 门槛
+  monte_carlo_max_dd_pct: 25   # 95%路径最大回撤 < 25%
+  bias_sim_pnl_positive: true   # 偏差模拟后必须仍盈利
